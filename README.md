@@ -29,6 +29,25 @@ The follow-up allocates each day's review slots in proportion to the volume of w
 
 Route quotas improved within-state coverage in both periods. Total detections fell by 26 in April–May and rose by 46 in June–August. The share of late orders that were within state also differed between periods (21.4% and 59.5%, respectively). A later time period would help assess the trade-off before selecting a review policy for operations. The June–August results motivated this exploratory follow-up.
 
+## Model improvement with historical features
+
+Seller and route histories use deliveries observed strictly before each order's purchase timestamp. Each model keeps the same route quota and review budget, so the comparison isolates the effect of model inputs and estimator choice.
+
+| 2018 period | Model | Orders reviewed | Late orders found | Within-state late orders found |
+| --- | --- | ---: | ---: | ---: |
+| April–May | Original logistic regression | 1,329 | 131 | 32 |
+| April–May | **Logistic regression with history** | **1,329** | **144** | **30** |
+| April–May | Gradient boosting with history | 1,329 | 76 | 18 |
+| June–August | Original logistic regression | 1,818 | 133 | 72 |
+| June–August | **Logistic regression with history** | **1,818** | **137** | **65** |
+| June–August | Gradient boosting with history | 1,818 | 96 | 43 |
+
+The history-based logistic model improved total detections in both periods. It caught two fewer within-state cases in April–May and seven fewer in June–August. The demo model was selected by total detections in April–May, then refitted using outcomes available before June 1. June–August is a previously examined comparison window.
+
+## Daily review demo
+
+The final section of [notebook 02](02_features_and_baseline.ipynb) shows **23 prioritized reviews from 238 orders** on July 16, 2018. Each row shows the order reference, route group, item count, promised days, freight cost, and ranking score. Change `DEMO_DATE` in Colab to replay another day in the June–August cohort.
+
 ## Method
 
 - **Outcome.** A delivery is late when its actual delivery date falls after its estimated delivery date. The source contains 99,441 orders. Of the 96,470 evaluated orders, 6,534 arrived late (6.77%).
@@ -41,7 +60,7 @@ The evaluation is retrospective and covers delivered orders with the required ti
 
 | Notebook | What it covers | Run |
 | --- | --- | --- |
-| [01 · Delivery outcomes](01-delivery-outcomes.ipynb) | Data checks, label definition, and monthly late rates | [Open in Colab](https://colab.research.google.com/github/Ikhsanfadlie17/olist-late-delivery-prediction/blob/main/01-delivery-outcomes.ipynb) |
-| [02 · Features and evaluation](02_features_and_baseline.ipynb) | Order-level features, chronological evaluation, missed-case analysis, and the route quota experiment | [Open in Colab](https://colab.research.google.com/github/Ikhsanfadlie17/olist-late-delivery-prediction/blob/main/02_features_and_baseline.ipynb) |
+| [01 · Delivery outcomes](01-delivery-outcomes.ipynb) | Stage 1 · Data checks, label definition, and monthly late rates | [Open in Colab](https://colab.research.google.com/github/Ikhsanfadlie17/olist-late-delivery-prediction/blob/main/01-delivery-outcomes.ipynb) |
+| [02 · Modeling and review demo](02_features_and_baseline.ipynb) | Stages 2–5 · Baselines, error analysis, improved models, and the daily review demo | [Open in Colab](https://colab.research.google.com/github/Ikhsanfadlie17/olist-late-delivery-prediction/blob/main/02_features_and_baseline.ipynb) |
 
 To reproduce the results, download the ZIP from [Olist on Kaggle](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce). In Colab, upload it as `brazilian-ecommerce.zip` in the Files sidebar and run the cells in order. For local Jupyter, install pandas, Matplotlib, and scikit-learn and put the ZIP in `data/` or the notebook's working directory.
