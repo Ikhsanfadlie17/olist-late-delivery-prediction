@@ -14,7 +14,7 @@ The June–August 2018 test set contained 18,603 orders with evaluable delivery 
 
 Precision is the share of reviewed orders that arrived late. Recall is the share of all late orders that the review queue found. The random row is an expectation calculated using each day's review budget and observed late rate.
 
-The model found 36 more late orders than the rule and missed 585 overall. It found 87 of 272 late orders with at least one interstate item and **0 of 400** whose items stayed within state lines. The evaluation notebook shows the comparison and examples of missed orders.
+The model found 36 more late orders than the rule and missed 585 overall. It found 87 of 272 late orders with at least one interstate item and **0 of 400** whose items stayed within state lines. Examples are included in [the error analysis](03_route_coverage.ipynb).
 
 ## Follow-up on route coverage
 
@@ -46,7 +46,7 @@ The history-based logistic model improved total detections in both periods. It c
 
 ## Daily review demo
 
-The final section of [notebook 02](02_features_and_baseline.ipynb) shows **23 prioritized reviews from 238 orders** on July 16, 2018. Each row shows the order reference, route group, item count, promised days, freight cost, and ranking score. Change `DEMO_DATE` in Colab to replay another day in the June–August cohort.
+[Notebook 05](05_review_queue_demo.ipynb) shows **23 prioritized reviews from 238 orders** on July 16, 2018. Each row shows the order reference, route group, item count, promised days, freight cost, and ranking score. Change `DEMO_DATE` in Colab to replay another day in the June–August cohort.
 
 ## Method
 
@@ -60,7 +60,10 @@ The evaluation is retrospective and covers delivered orders with the required ti
 
 | Notebook | What it covers | Run |
 | --- | --- | --- |
-| [01 · Delivery outcomes](01-delivery-outcomes.ipynb) | Stage 1 · Data checks, label definition, and monthly late rates | [Open in Colab](https://colab.research.google.com/github/Ikhsanfadlie17/olist-late-delivery-prediction/blob/main/01-delivery-outcomes.ipynb) |
-| [02 · Modeling and review demo](02_features_and_baseline.ipynb) | Stages 2–5 · Baselines, error analysis, improved models, and the daily review demo | [Open in Colab](https://colab.research.google.com/github/Ikhsanfadlie17/olist-late-delivery-prediction/blob/main/02_features_and_baseline.ipynb) |
+| [01 · Delivery outcomes](01-delivery-outcomes.ipynb) | Data checks, label definition, and monthly late rates | [Open in Colab](https://colab.research.google.com/github/Ikhsanfadlie17/olist-late-delivery-prediction/blob/main/01-delivery-outcomes.ipynb) |
+| [02 · Baseline models](02_features_and_baseline.ipynb) | Business rule, random reference, and original logistic regression | [Open in Colab](https://colab.research.google.com/github/Ikhsanfadlie17/olist-late-delivery-prediction/blob/main/02_features_and_baseline.ipynb) |
+| [03 · Error analysis and route quotas](03_route_coverage.ipynb) | Missed orders and coverage under two review policies | [Open in Colab](https://colab.research.google.com/github/Ikhsanfadlie17/olist-late-delivery-prediction/blob/main/03_route_coverage.ipynb) |
+| [04 · Historical features](04_historical_features.ipynb) | Point-in-time seller and route signals and model comparison | [Open in Colab](https://colab.research.google.com/github/Ikhsanfadlie17/olist-late-delivery-prediction/blob/main/04_historical_features.ipynb) |
+| [05 · Daily review queue demo](05_review_queue_demo.ipynb) | Adjustable replay of a day of prioritized reviews | [Open in Colab](https://colab.research.google.com/github/Ikhsanfadlie17/olist-late-delivery-prediction/blob/main/05_review_queue_demo.ipynb) |
 
-To reproduce the results, download the ZIP from [Olist on Kaggle](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce). In Colab, upload it as `brazilian-ecommerce.zip` in the Files sidebar and run the cells in order. For local Jupyter, install pandas, Matplotlib, and scikit-learn and put the ZIP in `data/` or the notebook's working directory.
+To reproduce the results, download the ZIP from [Olist on Kaggle](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce). In Colab, upload it as `brazilian-ecommerce.zip` in the Files sidebar and run the cells in order. Each notebook starts from the ZIP. Stages 02–05 load [shared project code](olist_pipeline.py) from GitHub when it is absent from the working directory. For local Jupyter, start from the repository root, install pandas, NumPy, Matplotlib, and scikit-learn, and put the ZIP in `data/` or the notebook's working directory.
